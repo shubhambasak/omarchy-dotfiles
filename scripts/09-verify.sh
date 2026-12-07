@@ -167,5 +167,11 @@ FOLDER_APP="$(xdg-mime query default inode/directory)"
   || err "folders open in '$FOLDER_APP', expected org.gnome.Nautilus.desktop"
 ok "Nautilus is the file manager (Folio absent, default for folders)"
 
+# 23. App icons must be the apps' own, not recolored by the theme
+ICON_SET="$(omarchy icons current)"
+[[ "$ICON_SET" == "Original" ]] \
+  || err "App icon set is '$ICON_SET', expected Original — run scripts/02-theme.sh"
+ok "App icon set — Original (not recolored by the theme)"
+
 echo ""
 ok "All checks passed. System is personalised and fully functional."
