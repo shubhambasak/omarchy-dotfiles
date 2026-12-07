@@ -126,6 +126,18 @@ if command -v rustup &>/dev/null; then
   ok "rustup default toolchain set to stable"
 fi
 
+# Vivaldi as the default browser. Done here, not earlier, because vivaldi is
+# installed just above. `omarchy default browser` has no vivaldi option, so
+# this runs the same xdg-settings call it does (env stripped the same way, so
+# xdg-settings reads mimeapps.list rather than Omarchy's routing entry).
+# Every web app goes through omarchy-launch-webapp, which uses the default
+# browser whenever it's Chromium-based, so web apps open in Vivaldi too.
+if command -v vivaldi-stable &>/dev/null; then
+  env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser vivaldi-stable.desktop
+  xdg-mime default vivaldi-stable.desktop text/html
+  ok "Vivaldi set as default browser (links, HTML files, all web apps)"
+fi
+
 # ---------------------------------------------------------------------------
 # AUR packages (need yay)
 # ---------------------------------------------------------------------------
