@@ -86,7 +86,8 @@ package (quattro doesn't ship it by default), setting the font/screensaver/idle 
 | Setting | Value | File |
 |---|---|---|
 | Theme | Vantablack | `omarchy theme set Vantablack` |
-| App icons | Original (apps' own icons, not theme-recolored) | `omarchy icons set Original` |
+| App icons | own icons; Omarchy's four (Calculator, Omawrite, cliamp, Game Vibes) in theme colors | `themed-omarchy-apps` set, built by `02-theme.sh` |
+| Dock | real apps pinned (Nautilus, Vivaldi, foot, …); appears only at bottom edge | `03-desktop-overrides.sh` |
 | Default browser | Vivaldi, web apps included | xdg-settings, set in `10-packages.sh` |
 | "Browser" drawer entry | hidden, link routing kept | `scripts/03-desktop-overrides.sh` |
 | Window opacity (active/inactive) | 0.80 / 0.70 | `hypr/looknfeel.lua` |

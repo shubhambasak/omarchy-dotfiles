@@ -126,8 +126,8 @@ omarchy-dotfiles-repo/
 │   └── packages.md          — personal package list with sources
 ├── scripts/
 │   ├── 01-prerequisites.sh  — validates Omarchy quattro is present, swaps Folio for Nautilus
-│   ├── 02-theme.sh          — installs the Limine theme-sync hook, copies custom backgrounds, sets Vantablack theme + Original app icons
-│   ├── 03-desktop-overrides.sh — fixes the app-drawer second-window bug (Files/Power Stats/Disks)
+│   ├── 02-theme.sh          — installs theme-set hooks, copies custom backgrounds, sets Vantablack theme + app icon set
+│   ├── 03-desktop-overrides.sh — app-drawer second-window fix, hides Browser entry, dock pins/visibility
 │   ├── 04-hyprland.sh       — copies hypr/*.lua configs, installs SUPER+Q helper, sets font/idle/screensaver/shell.toml
 │   ├── 05-waybar.sh         — installs waybar package, copies configs, hides Omarchy's own bar
 │   ├── 06-nvim.sh           — copies nvim/ config (not lazy-lock.json)
@@ -200,9 +200,13 @@ Then installs what later scripts need (the only step here that changes the syste
    `theme-colors.css`; the hand-written `gtk.css` files `@import` it, so the two never
    overwrite each other. Already-open GTK apps keep their old colors until reopened.
 3. Runs `omarchy theme set Vantablack` (NEVER manually copies theme state)
-4. `omarchy icons set Original` — Omarchy's default app icon set (Papercraft) redraws every
-   app-drawer icon in the active theme's colors, which under Vantablack makes them all black.
-   `Original` draws nothing, so every app keeps its own icon. Separate from the GTK
+4. Builds and applies the `themed-omarchy-apps` icon set. Omarchy's default app icon set
+   (Papercraft) redraws every app-drawer/dock icon in the active theme's colors, which under
+   Vantablack makes them all black. A set only draws the icons it contains, so this custom set
+   (`~/.config/omarchy/icons/themed-omarchy-apps/`) holds just Omarchy's own four — `omacalc`,
+   `omawrite`, `cliamp`, `omarchy-game-vibes` — as symlinks to Papercraft's `.svg.tpl`
+   templates, so they match the theme and pick up Omarchy's template updates. Every other app
+   keeps its own icon. Built each run, not stored in the repo. Separate from the GTK
    `icon-theme` set in `08-misc.sh`; the choice persists across theme switches.
 
 ### `03-desktop-overrides.sh`
@@ -218,6 +222,17 @@ updates) with that one line stripped, then runs `update-desktop-database`.
 Also hides Omarchy's generic **Browser** entry (`~/.local/share/applications/omarchy-browser.desktop`)
 from the app drawer by setting `NoDisplay=true` in place. It must not be deleted:
 `hyprland-mimeapps.list` routes clicked links through it to the default browser.
+
+Then sets the dock (`omarchy dock pinned …`, stored in `shell.json`):
+- Pins the real apps: `org.gnome.Nautilus vivaldi-stable foot omacalc omawrite cliamp "Game Vibes"`.
+  Omarchy's default pins include `omarchy-browser`/`omarchy-terminal` (wrappers with generic
+  globe/prompt icons, not the apps' own), `folio` (removed by `01-prerequisites.sh`) and
+  `omarchy-agent` (no desktop entry). Same order as the defaults.
+- `omarchy dock visibility hidden` — the dock slides up only when the pointer reaches the
+  bottom edge, and never stays out.
+- Don't clone `omarchy.dock` to restyle it (shelf opacity, textures): tried once, and the
+  clone also replaces the dock's app grid, which broke both. Revert a clone with
+  `omarchy plugin remove <username>.dock --yes`, which restores `omarchy.dock`.
 
 ### `04-hyprland.sh`
 Copies these files from repo `.config/hypr/` to `~/.config/hypr/` (all `.lua`, quattro's
@@ -351,9 +366,10 @@ Post-install health checks (all must pass):
 12. `git user.name` must be set (+ gitignore/hooks/git-purge-ai checks)
 
 …plus later checks, ending with: Nautilus installed, Folio absent, and Nautilus the default
-for folders (a future Omarchy update could bring Folio back); app icon set is `Original`;
+for folders (a future Omarchy update could bring Folio back); app icon set is `themed-omarchy-apps`;
 default browser is Vivaldi; the Browser drawer entry exists but is hidden; the file picker is GTK's;
-GTK theme colors are generated and imported for both GTK3 and GTK4; the post-update verify hook is installed.
+GTK theme colors are generated and imported for both GTK3 and GTK4; the post-update verify hook is installed;
+dock pins the real apps and is edge-only.
 
 ### `10-packages.sh`
 Installs personal apps with `pacman -S --needed --noconfirm` (skips already-installed).
@@ -381,7 +397,8 @@ manual):
 | Setting | Value | File |
 |---|---|---|
 | Theme | Vantablack | via `omarchy theme set Vantablack` |
-| App icons | Original (apps' own icons, not theme-recolored) | `omarchy icons set Original` |
+| App icons | own icons; Omarchy's four (Calculator, Omawrite, cliamp, Game Vibes) in theme colors | `themed-omarchy-apps` set, built by `02-theme.sh` |
+| Dock | Nautilus, Vivaldi, foot, Calculator, Omawrite, cliamp, Game Vibes; appears only at bottom edge | `omarchy dock pinned` / `visibility hidden` in `03-desktop-overrides.sh` |
 | Default browser | Vivaldi (web apps too) | `scripts/10-packages.sh` (xdg-settings) |
 | "Browser" drawer entry | hidden (`NoDisplay=true`, link routing kept) | `scripts/03-desktop-overrides.sh` |
 | Active window opacity | 0.80 | `hypr/looknfeel.lua` |
