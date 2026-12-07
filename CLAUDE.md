@@ -125,7 +125,7 @@ omarchy-dotfiles-repo/
 ├── docs/
 │   └── packages.md          — personal package list with sources
 ├── scripts/
-│   ├── 01-prerequisites.sh  — validates Omarchy quattro is present
+│   ├── 01-prerequisites.sh  — validates Omarchy quattro is present, swaps Folio for Nautilus
 │   ├── 02-theme.sh          — installs the Limine theme-sync hook, copies custom backgrounds, sets Vantablack theme
 │   ├── 03-desktop-overrides.sh — fixes the app-drawer second-window bug (Files/Power Stats/Disks)
 │   ├── 04-hyprland.sh       — copies hypr/*.lua configs, installs SUPER+Q helper, sets font/idle/screensaver/shell.toml
@@ -166,6 +166,16 @@ Validates:
 - Theme state file exists at the new quattro path
 - Hyprland is running (`hyprctl version`)
 - Warns (non-fatal) if `omarchy-shell` isn't running, or if `udiskie` is missing
+
+Then installs what later scripts need (the only step here that changes the system):
+- **Swaps Folio for Nautilus.** Omarchy now ships Folio as its Files app and no longer installs
+  `nautilus` or `yaru-icon-theme`, but `03-desktop-overrides.sh` and `08-misc.sh` both need
+  them, and `10-packages.sh` runs last. Folio and Nautilus both ship
+  `org.freedesktop.FileManager1.service`, so Folio is removed first (`pacman -Rn folio`) —
+  otherwise pacman refuses the whole transaction on the file conflict. `10-packages.sh` carries
+  the same guard, since it's also run standalone before `install.sh`.
+- Installs `nautilus`, `sushi` (spacebar preview), `nautilus-python`, `yaru-icon-theme`
+- `xdg-mime default org.gnome.Nautilus.desktop inode/directory` — folders open in Nautilus
 
 ### `02-theme.sh`
 1. Copies `backgrounds/vantablack/` images → `~/.config/omarchy/backgrounds/vantablack/`
@@ -217,6 +227,9 @@ Then:
   rebound here — they're already covered by Omarchy's own defaults
   (`default/hypr/bindings/applications.lua`). Rebinding them causes the key to fire *both*
   binds (two windows open).
+- `SUPER+SHIFT+F`/`SUPER+ALT+SHIFT+F` (File manager) are the opposite case: they **must** use
+  `o.rebind`. Omarchy's default for these keys launches Folio, which this setup removes, so a
+  plain `o.bind` would fire Nautilus plus a dead Folio launch on every press.
 
 ### `05-waybar.sh`
 1. Installs the `waybar` package if missing (quattro doesn't ship it by default)
@@ -304,6 +317,9 @@ Post-install health checks (all must pass):
 11. Screensaver and idle stay-awake must both be enabled
 12. `git user.name` must be set (+ gitignore/hooks/git-purge-ai checks)
 
+…plus later checks, ending with: Nautilus installed, Folio absent, and Nautilus the default
+for folders (a future Omarchy update could bring Folio back).
+
 ### `10-packages.sh`
 Installs personal apps with `pacman -S --needed --noconfirm` (skips already-installed).
 AUR packages (`google-chrome`, `sioyek-git`, `bibata-cursor-theme`) use `yay`. See
@@ -336,6 +352,7 @@ manual):
 | Global font | Adwaita Mono | `omarchy font set "Adwaita Mono"` |
 | Terminal font size | 13 (all 4 terminals) + Nerd Font fallback (foot/kitty/ghostty) | `alacritty.toml`/`kitty.conf`/`ghostty/config`/`foot.ini` |
 | GTK text scaling | 1.25x | gsettings `text-scaling-factor` |
+| File manager | Nautilus (Folio removed) | `scripts/01-prerequisites.sh` |
 | Nautilus icon zoom | large | gsettings `org.gnome.nautilus.icon-view` |
 | Icon theme | Yaru-dark-grey-folders (grey folders, regenerated each run) | gsettings `icon-theme` |
 | omarchy-shell popup font | base-size 16 | `omarchy/shell.toml` |

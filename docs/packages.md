@@ -137,6 +137,9 @@ installs — nothing manual left here.
 | `gnome-disk-utility` | Arch extra | Disk partitioning GUI |
 | `gnome-power-manager` | Arch extra | Power statistics |
 | `yaru-icon-theme` | Arch extra | Ubuntu/GNOME icon theme — base for `Yaru-dark-grey-folders`, a local override `08-misc.sh` builds with `magick` (grey folders instead of Yaru's orange; the stock default `Yaru-gray` doesn't exist in this package at all) |
+| `nautilus` | Arch extra | Files — replaces Omarchy's default Folio, which is removed first (both ship `org.freedesktop.FileManager1.service`, so pacman refuses to install them together). Installed early by `01-prerequisites.sh` |
+| `sushi` | Arch extra | Nautilus spacebar quick-preview |
+| `nautilus-python` | Arch extra | Nautilus Python extensions |
 | `kvantum-qt5` | Arch extra | Qt theming engine |
 | `bibata-cursor-theme` | AUR | Cursor theme (set to size 32 via `08-misc.sh` + `hypr/looknfeel.lua`) |
 | `ttf-jetbrains-mono-nerd-basic` | Arch extra (nerd-fonts) | Nerd Font fallback so LazyVim/waybar icon glyphs render — Adwaita Mono itself has none |

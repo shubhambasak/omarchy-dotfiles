@@ -90,6 +90,7 @@ package (quattro doesn't ship it by default), setting the font/screensaver/idle 
 | Screensaver / auto-lock | disabled | `omarchy toggle screensaver-off on` / `omarchy toggle idle stay-awake` |
 | Global font | Adwaita Mono | `omarchy font set "Adwaita Mono"` |
 | Terminal font size | 13, all 4 terminals + Nerd Font fallback (foot/kitty/ghostty) | `alacritty.toml`/`kitty.conf`/`ghostty/config`/`foot.ini` |
+| File manager | Nautilus instead of Omarchy's Folio | swapped in `scripts/01-prerequisites.sh` |
 | GTK scaling / Nautilus zoom | 1.25x / large | gsettings, set in `08-misc.sh` |
 | Icon theme | Yaru-dark-grey-folders (grey folders, not Yaru's orange; regenerated each run) | gsettings, built by `08-misc.sh` |
 | omarchy-shell popup panel font | base-size 16 | `omarchy/shell.toml` |
