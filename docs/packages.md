@@ -11,7 +11,7 @@ All packages use `--needed` — already-installed ones are silently skipped.
 
 | Package | Source | Notes |
 |---|---|---|
-| `vivaldi` | Arch extra | Primary browser |
+| `vivaldi` | Arch extra | Primary browser — set as default (web apps included) by `10-packages.sh` |
 | `google-chrome` | AUR | Secondary / testing |
 | `firefox` | Arch extra | Already installed by Omarchy |
 

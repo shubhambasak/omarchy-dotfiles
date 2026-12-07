@@ -83,6 +83,8 @@ package (quattro doesn't ship it by default), setting the font/screensaver/idle 
 |---|---|---|
 | Theme | Vantablack | `omarchy theme set Vantablack` |
 | App icons | Original (apps' own icons, not theme-recolored) | `omarchy icons set Original` |
+| Default browser | Vivaldi, web apps included | xdg-settings, set in `10-packages.sh` |
+| "Browser" drawer entry | hidden, link routing kept | `scripts/03-desktop-overrides.sh` |
 | Window opacity (active/inactive) | 0.80 / 0.70 | `hypr/looknfeel.lua` |
 | Blur | enabled, passes=9 | `hypr/looknfeel.lua` |
 | Mouse sensitivity | 0.35 | `hypr/input.lua` |

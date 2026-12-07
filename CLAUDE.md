@@ -198,6 +198,10 @@ nothing. Generates user-level `.desktop` overrides in `~/.local/share/applicatio
 *current* system files (not stored statically in this repo — survives upstream package
 updates) with that one line stripped, then runs `update-desktop-database`.
 
+Also hides Omarchy's generic **Browser** entry (`~/.local/share/applications/omarchy-browser.desktop`)
+from the app drawer by setting `NoDisplay=true` in place. It must not be deleted:
+`hyprland-mimeapps.list` routes clicked links through it to the default browser.
+
 ### `04-hyprland.sh`
 Copies these files from repo `.config/hypr/` to `~/.config/hypr/` (all `.lua`, quattro's
 config format — same override locations as the old `.conf` files, new syntax):
@@ -322,7 +326,8 @@ Post-install health checks (all must pass):
 12. `git user.name` must be set (+ gitignore/hooks/git-purge-ai checks)
 
 …plus later checks, ending with: Nautilus installed, Folio absent, and Nautilus the default
-for folders (a future Omarchy update could bring Folio back); app icon set is `Original`.
+for folders (a future Omarchy update could bring Folio back); app icon set is `Original`;
+default browser is Vivaldi; the Browser drawer entry exists but is hidden.
 
 ### `10-packages.sh`
 Installs personal apps with `pacman -S --needed --noconfirm` (skips already-installed).
@@ -336,6 +341,12 @@ manual):
 - `sudo systemctl enable --now docker` + `sudo usermod -aG docker "$USER"` (only re-login for
   the group membership to take effect stays manual)
 - `rustup default stable`
+- Vivaldi as default browser: `xdg-settings set default-web-browser vivaldi-stable.desktop`
+  (with `BROWSER` and `XDG_CURRENT_DESKTOP` stripped, exactly as `omarchy default browser`
+  does it — that command has no vivaldi option) + `xdg-mime` for `text/html`. Lives here
+  because vivaldi is installed in this script. Every web app launches through
+  `omarchy-launch-webapp`, which uses the default browser when it's Chromium-based, so web
+  apps open in Vivaldi with no per-app changes.
 
 ---
 
@@ -345,6 +356,8 @@ manual):
 |---|---|---|
 | Theme | Vantablack | via `omarchy theme set Vantablack` |
 | App icons | Original (apps' own icons, not theme-recolored) | `omarchy icons set Original` |
+| Default browser | Vivaldi (web apps too) | `scripts/10-packages.sh` (xdg-settings) |
+| "Browser" drawer entry | hidden (`NoDisplay=true`, link routing kept) | `scripts/03-desktop-overrides.sh` |
 | Active window opacity | 0.80 | `hypr/looknfeel.lua` |
 | Inactive window opacity | 0.70 | `hypr/looknfeel.lua` |
 | Blur | enabled, passes=9 | `hypr/looknfeel.lua` |
