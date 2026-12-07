@@ -148,6 +148,7 @@ omarchy-dotfiles-repo/
     │   ├── backgrounds/vantablack/ — 6 custom wallpapers
     │   ├── hooks/theme-set.d/limine-theme-sync.sh — recolors Limine on every theme change
     │   ├── hooks/theme-set.d/gtk-theme-colors.sh — recolors Nautilus + the GTK file picker on every theme change
+    │   ├── hooks/post-update.d/verify-personalisation.sh — runs 09-verify.sh after `omarchy update`, notifies on failure
     │   └── shell.toml        — omarchy-shell popup panel (bluetooth/network/agents) font size
     ├── starship.toml
     ├── tmux/tmux.conf
@@ -327,6 +328,13 @@ reflect the new settings immediately, rather than running on whatever was cached
 the script ran (these are long-lived session daemons — they don't pick up new gsettings/theme
 state on their own).
 
+Finally installs the `verify-personalisation.sh` post-update hook. After every `omarchy update`
+it runs `09-verify.sh` and, on failure, raises a sticky critical notification naming the first
+failing check (verify stops at the first `✗`). Silent on success, and skipped outside a
+Hyprland session (an update over SSH would fail every check for unrelated reasons). Exists
+because updates have silently undone this setup before: Folio swapped back in, `yaru-icon-theme`
+removed, the file picker pointed at Folio. `OMARCHY_DOTFILES_DIR` overrides the repo path.
+
 ### `09-verify.sh`
 Post-install health checks (all must pass):
 1. `hyprctl configerrors` — must be empty
@@ -345,7 +353,7 @@ Post-install health checks (all must pass):
 …plus later checks, ending with: Nautilus installed, Folio absent, and Nautilus the default
 for folders (a future Omarchy update could bring Folio back); app icon set is `Original`;
 default browser is Vivaldi; the Browser drawer entry exists but is hidden; the file picker is GTK's;
-GTK theme colors are generated and imported for both GTK3 and GTK4.
+GTK theme colors are generated and imported for both GTK3 and GTK4; the post-update verify hook is installed.
 
 ### `10-packages.sh`
 Installs personal apps with `pacman -S --needed --noconfirm` (skips already-installed).
@@ -397,6 +405,7 @@ manual):
 | App-drawer second-window fix | Files/Power Stats/Disks | `scripts/03-desktop-overrides.sh` |
 | Limine boot menu | synced to active theme | `omarchy/hooks/theme-set.d/limine-theme-sync.sh` |
 | Nautilus + file picker colors | synced to active theme (no Adwaita grey/blue) | `omarchy/hooks/theme-set.d/gtk-theme-colors.sh` |
+| Update regression alert | notification if `omarchy update` undoes anything | `omarchy/hooks/post-update.d/verify-personalisation.sh` |
 | Clock format | 12-hour | `waybar/config.jsonc` |
 | Battery display | icon + % always, even at 100% | `waybar/config.jsonc` |
 | CPU temp widget | after cpu icon | `waybar/config.jsonc` |

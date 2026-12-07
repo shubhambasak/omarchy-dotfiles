@@ -31,6 +31,8 @@ not app caches. Omarchy's own theme management system (`~/.local/state/omarchy/c
 │   ├── hooks/theme-set.d/
 │   │   ├── limine-theme-sync.sh  # Recolors the Limine boot menu on every theme change
 │   │   └── gtk-theme-colors.sh   # Recolors Nautilus + the file picker on every theme change
+│   ├── hooks/post-update.d/
+│   │   └── verify-personalisation.sh  # Runs 09-verify.sh after omarchy update, notifies on failure
 │   └── shell.toml             # omarchy-shell popup panel (bluetooth/network/agents) font size
 ├── starship.toml              # Shell prompt
 ├── tmux/tmux.conf
@@ -109,6 +111,7 @@ package (quattro doesn't ship it by default), setting the font/screensaver/idle 
 | App-drawer second-window fix | Files/Power Stats/Disks | `scripts/03-desktop-overrides.sh` |
 | Limine boot menu | synced to active theme's colors | `omarchy/hooks/theme-set.d/limine-theme-sync.sh` |
 | Nautilus + file picker colors | synced to active theme (no Adwaita grey/blue) | `omarchy/hooks/theme-set.d/gtk-theme-colors.sh` |
+| Update regression alert | notification if `omarchy update` undoes anything | `omarchy/hooks/post-update.d/verify-personalisation.sh` |
 
 ## What NOT to commit to this repo
 
