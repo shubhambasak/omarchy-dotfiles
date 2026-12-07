@@ -206,5 +206,11 @@ for v in 3 4; do
 done
 ok "GTK theme colors — generated for GTK3 + GTK4 and imported"
 
+# 28. Post-update hook must be installed, or update regressions go unnoticed
+VERIFY_HOOK="$HOME/.config/omarchy/hooks/post-update.d/verify-personalisation.sh"
+[[ -x "$VERIFY_HOOK" ]] \
+  || err "$VERIFY_HOOK missing or not executable — run scripts/08-misc.sh"
+ok "Post-update verify hook installed"
+
 echo ""
 ok "All checks passed. System is personalised and fully functional."
