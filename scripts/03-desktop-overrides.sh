@@ -36,5 +36,22 @@ for app in "${AFFECTED_APPS[@]}"; do
   fi
 done
 
+# Hide Omarchy's generic "Browser" entry from the app drawer. It can't be
+# deleted: hyprland-mimeapps.list routes clicked links through it to the
+# default browser. NoDisplay=true keeps that working while dropping it from
+# the drawer (Vivaldi has its own entry). Edited in place rather than stored
+# here, so whatever Omarchy ships in the rest of the file is kept.
+BROWSER_ENTRY="$HOME/.local/share/applications/omarchy-browser.desktop"
+if [[ -f "$BROWSER_ENTRY" ]]; then
+  if grep -q '^NoDisplay=' "$BROWSER_ENTRY"; then
+    sed -i 's/^NoDisplay=.*/NoDisplay=true/' "$BROWSER_ENTRY"
+  else
+    sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$BROWSER_ENTRY"
+  fi
+  ok "omarchy-browser.desktop hidden from app drawer (link routing kept)"
+else
+  warn "$BROWSER_ENTRY not found — skipping Browser entry hide"
+fi
+
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 ok "desktop database updated"
