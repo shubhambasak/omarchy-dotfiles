@@ -176,6 +176,12 @@ Then installs what later scripts need (the only step here that changes the syste
   the same guard, since it's also run standalone before `install.sh`.
 - Installs `nautilus`, `sushi` (spacebar preview), `nautilus-python`, `yaru-icon-theme`
 - `xdg-mime default org.gnome.Nautilus.desktop inode/directory` — folders open in Nautilus
+- Sets `org.freedesktop.impl.portal.FileChooser=gtk` in
+  `~/.config/xdg-desktop-portal/hyprland-portals.conf` and restarts the portal. Omarchy's
+  default prefers Folio's own picker for every attach/open-file dialog (browsers, Gmail,
+  WhatsApp web); with Folio removed those dialogs fail silently ("Backend call failed: The
+  name is not activatable") until this is set. The running portal keeps whatever picker it
+  found at startup, hence the restart.
 
 ### `02-theme.sh`
 1. Copies `backgrounds/vantablack/` images → `~/.config/omarchy/backgrounds/vantablack/`
@@ -327,7 +333,7 @@ Post-install health checks (all must pass):
 
 …plus later checks, ending with: Nautilus installed, Folio absent, and Nautilus the default
 for folders (a future Omarchy update could bring Folio back); app icon set is `Original`;
-default browser is Vivaldi; the Browser drawer entry exists but is hidden.
+default browser is Vivaldi; the Browser drawer entry exists but is hidden; the file picker is GTK's.
 
 ### `10-packages.sh`
 Installs personal apps with `pacman -S --needed --noconfirm` (skips already-installed).
@@ -371,6 +377,7 @@ manual):
 | Terminal font size | 13 (all 4 terminals) + Nerd Font fallback (foot/kitty/ghostty) | `alacritty.toml`/`kitty.conf`/`ghostty/config`/`foot.ini` |
 | GTK text scaling | 1.25x | gsettings `text-scaling-factor` |
 | File manager | Nautilus (Folio removed) | `scripts/01-prerequisites.sh` |
+| File picker (attach/open dialogs) | GTK, not Folio's | `xdg-desktop-portal/hyprland-portals.conf`, set in `01-prerequisites.sh` |
 | Nautilus icon zoom | large | gsettings `org.gnome.nautilus.icon-view` |
 | Icon theme | Yaru-dark-grey-folders (grey folders, regenerated each run) | gsettings `icon-theme` |
 | omarchy-shell popup font | base-size 16 | `omarchy/shell.toml` |
