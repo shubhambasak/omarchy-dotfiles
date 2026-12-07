@@ -1,5 +1,5 @@
 #!/bin/bash
-# Set Vantablack theme and install custom backgrounds.
+# Set Vantablack theme, install custom backgrounds, keep apps' own icons.
 # Uses omarchy commands — never touches ~/.config/omarchy/current/ directly.
 set -euo pipefail
 REPO_DIR="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
@@ -31,3 +31,11 @@ ok "Limine theme-sync hook installed"
 #    now also fires the theme-set hook installed above.
 omarchy theme set Vantablack
 ok "Theme set to Vantablack via omarchy"
+
+# 4. App icons: each app's own icon, not Omarchy's themed icon set.
+#    Omarchy's default set (Papercraft) redraws every app-drawer icon in the
+#    active theme's colors, which under Vantablack turns them all black. The
+#    "Original" set draws nothing, so apps keep their own icons. The choice
+#    is saved and survives later theme switches.
+omarchy icons set Original
+ok "App icon set: Original (apps keep their own icons)"
