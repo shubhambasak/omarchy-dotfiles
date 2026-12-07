@@ -126,7 +126,7 @@ omarchy-dotfiles-repo/
 │   └── packages.md          — personal package list with sources
 ├── scripts/
 │   ├── 01-prerequisites.sh  — validates Omarchy quattro is present, swaps Folio for Nautilus
-│   ├── 02-theme.sh          — installs the Limine theme-sync hook, copies custom backgrounds, sets Vantablack theme
+│   ├── 02-theme.sh          — installs the Limine theme-sync hook, copies custom backgrounds, sets Vantablack theme + Original app icons
 │   ├── 03-desktop-overrides.sh — fixes the app-drawer second-window bug (Files/Power Stats/Disks)
 │   ├── 04-hyprland.sh       — copies hypr/*.lua configs, installs SUPER+Q helper, sets font/idle/screensaver/shell.toml
 │   ├── 05-waybar.sh         — installs waybar package, copies configs, hides Omarchy's own bar
@@ -183,6 +183,10 @@ Then installs what later scripts need (the only step here that changes the syste
    `omarchy theme set` would mean the very first theme-set never triggers it (the hook wouldn't
    exist yet at that point) — this bit us once, don't reorder it back.
 3. Runs `omarchy theme set Vantablack` (NEVER manually copies theme state)
+4. `omarchy icons set Original` — Omarchy's default app icon set (Papercraft) redraws every
+   app-drawer icon in the active theme's colors, which under Vantablack makes them all black.
+   `Original` draws nothing, so every app keeps its own icon. Separate from the GTK
+   `icon-theme` set in `08-misc.sh`; the choice persists across theme switches.
 
 ### `03-desktop-overrides.sh`
 Fixes a real Omarchy quattro bug: `org.gnome.Nautilus.desktop`, `org.gnome.PowerStats.desktop`,
@@ -318,7 +322,7 @@ Post-install health checks (all must pass):
 12. `git user.name` must be set (+ gitignore/hooks/git-purge-ai checks)
 
 …plus later checks, ending with: Nautilus installed, Folio absent, and Nautilus the default
-for folders (a future Omarchy update could bring Folio back).
+for folders (a future Omarchy update could bring Folio back); app icon set is `Original`.
 
 ### `10-packages.sh`
 Installs personal apps with `pacman -S --needed --noconfirm` (skips already-installed).
@@ -340,6 +344,7 @@ manual):
 | Setting | Value | File |
 |---|---|---|
 | Theme | Vantablack | via `omarchy theme set Vantablack` |
+| App icons | Original (apps' own icons, not theme-recolored) | `omarchy icons set Original` |
 | Active window opacity | 0.80 | `hypr/looknfeel.lua` |
 | Inactive window opacity | 0.70 | `hypr/looknfeel.lua` |
 | Blur | enabled, passes=9 | `hypr/looknfeel.lua` |
