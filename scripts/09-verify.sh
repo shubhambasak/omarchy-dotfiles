@@ -194,5 +194,17 @@ grep -q '^org.freedesktop.impl.portal.FileChooser=gtk$' "$PORTAL_CONF" 2>/dev/nu
   || err "File picker in $PORTAL_CONF isn't gtk — attach-file dialogs will fail; run scripts/01-prerequisites.sh"
 ok "File picker — GTK (attach-file dialogs work)"
 
+# 27. GTK apps must take their colors from the active theme
+GTK_HOOK="$HOME/.config/omarchy/hooks/theme-set.d/gtk-theme-colors.sh"
+[[ -x "$GTK_HOOK" ]] \
+  || err "$GTK_HOOK missing or not executable — run scripts/02-theme.sh"
+for v in 3 4; do
+  grep -q '@import url("theme-colors.css")' "$HOME/.config/gtk-$v.0/gtk.css" 2>/dev/null \
+    || err "gtk-$v.0/gtk.css doesn't import theme-colors.css — run scripts/08-misc.sh"
+  [[ -s "$HOME/.config/gtk-$v.0/theme-colors.css" ]] \
+    || err "gtk-$v.0/theme-colors.css missing — run: $GTK_HOOK \"\$(omarchy theme current)\""
+done
+ok "GTK theme colors — generated for GTK3 + GTK4 and imported"
+
 echo ""
 ok "All checks passed. System is personalised and fully functional."
