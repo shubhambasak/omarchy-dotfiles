@@ -36,6 +36,13 @@ mkdir -p "$HOME/.config/gtk-4.0"
 cp "$REPO_DIR/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 ok "gtk-4.0/gtk.css (sidebar row spacing, icon-grid top margin)"
 
+# GTK3: only imports the generated theme colors, for the file picker
+# (xdg-desktop-portal-gtk). The colors themselves come from the
+# gtk-theme-colors.sh theme-set hook installed in 02-theme.sh.
+mkdir -p "$HOME/.config/gtk-3.0"
+cp "$REPO_DIR/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
+ok "gtk-3.0/gtk.css (imports theme colors for the file picker)"
+
 gsettings set org.gnome.desktop.interface text-scaling-factor 1.25
 gsettings set org.gnome.desktop.interface font-name "Adwaita Sans 13"
 gsettings set org.gnome.desktop.interface document-font-name "Adwaita Sans 14"

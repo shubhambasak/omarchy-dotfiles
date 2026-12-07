@@ -1,3 +1,7 @@
+/* Colors come from theme-colors.css, generated from the active Omarchy theme
+   by the gtk-theme-colors.sh theme-set hook. @import must come first. */
+@import url("theme-colors.css");
+
 /* Sidebar (Home/Recent/Starred/Downloads/etc.) row spacing - GtkPlacesSidebar
    is a standard widget, so this selector is stable. */
 placessidebar row {

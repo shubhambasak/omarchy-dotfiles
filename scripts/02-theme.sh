@@ -26,6 +26,14 @@ cp "$REPO_DIR/.config/omarchy/hooks/theme-set.d/limine-theme-sync.sh" \
 chmod 755 "$HOME/.config/omarchy/hooks/theme-set.d/limine-theme-sync.sh"
 ok "Limine theme-sync hook installed"
 
+# 2b. Install the GTK color hook (recolors Nautilus and the GTK file picker
+#     from the active theme's palette instead of stock Adwaita grey + blue).
+#     Same ordering rule as the Limine hook: before `omarchy theme set`.
+cp "$REPO_DIR/.config/omarchy/hooks/theme-set.d/gtk-theme-colors.sh" \
+  "$HOME/.config/omarchy/hooks/theme-set.d/gtk-theme-colors.sh"
+chmod 755 "$HOME/.config/omarchy/hooks/theme-set.d/gtk-theme-colors.sh"
+ok "GTK theme-colors hook installed"
+
 # 3. Set theme via Omarchy's own command.
 #    This wires up all symlinks in ~/.config/omarchy/current/ correctly, and
 #    now also fires the theme-set hook installed above.

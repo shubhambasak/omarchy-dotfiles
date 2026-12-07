@@ -1,0 +1,4 @@
+/* GTK3 apps, chiefly the file picker for attach/open dialogs
+   (xdg-desktop-portal-gtk). Colors come from theme-colors.css, generated
+   from the active Omarchy theme by the gtk-theme-colors.sh theme-set hook. */
+@import url("theme-colors.css");
