@@ -40,10 +40,18 @@ ok "GTK theme-colors hook installed"
 omarchy theme set Vantablack
 ok "Theme set to Vantablack via omarchy"
 
-# 4. App icons: each app's own icon, not Omarchy's themed icon set.
-#    Omarchy's default set (Papercraft) redraws every app-drawer icon in the
-#    active theme's colors, which under Vantablack turns them all black. The
-#    "Original" set draws nothing, so apps keep their own icons. The choice
-#    is saved and survives later theme switches.
-omarchy icons set Original
-ok "App icon set: Original (apps keep their own icons)"
+# 4. App icons: every app keeps its own icon, except Omarchy's own four
+#    (Calculator, Omawrite, cliamp, Game Vibes), which are drawn in the
+#    active theme's colors. Omarchy's full Papercraft set redraws every icon
+#    and under Vantablack turns them all black. A set only draws the icons it
+#    contains, so this custom set holds just those four, linked to
+#    Papercraft's templates so Omarchy's updates to them still come through.
+#    Built fresh each run, not stored here. Survives later theme switches.
+ICON_SET_DIR="$HOME/.config/omarchy/icons/themed-omarchy-apps"
+PAPERCRAFT="${OMARCHY_PATH:-/usr/share/omarchy}/icons/papercraft"
+mkdir -p "$ICON_SET_DIR"
+for icon in omacalc omawrite cliamp omarchy-game-vibes; do
+  ln -sfn "$PAPERCRAFT/$icon.svg.tpl" "$ICON_SET_DIR/$icon.svg.tpl"
+done
+omarchy icons set themed-omarchy-apps
+ok "App icon set: themed-omarchy-apps (own icons; Omarchy's four in theme colors)"
