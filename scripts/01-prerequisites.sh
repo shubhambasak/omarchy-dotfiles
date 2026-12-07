@@ -58,3 +58,22 @@ ok "nautilus, sushi, nautilus-python, yaru-icon-theme installed"
 
 xdg-mime default org.gnome.Nautilus.desktop inode/directory
 ok "Nautilus set as default for opening folders"
+
+# 8. File picker: GTK, not Folio's. Omarchy's portal config prefers Folio's
+#    own picker for "attach file"/"open file" dialogs (browsers, Gmail,
+#    WhatsApp web, etc.). With Folio removed above, every such dialog fails
+#    silently ("Backend call failed: The name is not activatable") until the
+#    portal is pointed at GTK's picker instead.
+PORTAL_CONF="$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+mkdir -p "$(dirname "$PORTAL_CONF")"
+[[ -f "$PORTAL_CONF" ]] \
+  || cp "${OMARCHY_PATH:-/usr/share/omarchy}/config/xdg-desktop-portal/hyprland-portals.conf" "$PORTAL_CONF" 2>/dev/null \
+  || printf '[preferred]\ndefault=hyprland;gtk\n' >"$PORTAL_CONF"
+if grep -q '^org.freedesktop.impl.portal.FileChooser=' "$PORTAL_CONF"; then
+  sed -i 's/^org.freedesktop.impl.portal.FileChooser=.*/org.freedesktop.impl.portal.FileChooser=gtk/' "$PORTAL_CONF"
+else
+  sed -i '/^\[preferred\]/a org.freedesktop.impl.portal.FileChooser=gtk' "$PORTAL_CONF"
+fi
+# The running portal keeps whichever picker it found at startup.
+systemctl --user restart xdg-desktop-portal.service xdg-desktop-portal-gtk.service 2>/dev/null || true
+ok "File picker set to GTK (portal restarted)"
