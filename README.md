@@ -15,7 +15,8 @@ not app caches. Omarchy's own theme management system (`~/.local/state/omarchy/c
 ├── alacritty/, kitty/, ghostty/, foot/   # Terminal fonts (Adwaita Mono, size 13 + Nerd Font
 │                                          # icon fallback on foot/kitty/ghostty — see below)
 ├── git/config                # Git identity + aliases
-├── gtk-4.0/gtk.css            # Nautilus sidebar spacing + icon-grid top margin
+├── gtk-3.0/gtk.css            # Imports generated theme colors (file picker)
+├── gtk-4.0/gtk.css            # Imports generated theme colors + Nautilus sidebar spacing / icon-grid margin
 ├── hypr/
 │   ├── autostart.lua          # Extra startup processes (stock template — udiskie is now an Omarchy default)
 │   ├── bindings.lua           # Keybinding overrides + Space-menu swap + SUPER+Q
@@ -28,7 +29,8 @@ not app caches. Omarchy's own theme management system (`~/.local/state/omarchy/c
 │   ├── backgrounds/
 │   │   └── vantablack/        # Custom wallpapers for Vantablack theme
 │   ├── hooks/theme-set.d/
-│   │   └── limine-theme-sync.sh  # Recolors the Limine boot menu on every theme change
+│   │   ├── limine-theme-sync.sh  # Recolors the Limine boot menu on every theme change
+│   │   └── gtk-theme-colors.sh   # Recolors Nautilus + the file picker on every theme change
 │   └── shell.toml             # omarchy-shell popup panel (bluetooth/network/agents) font size
 ├── starship.toml              # Shell prompt
 ├── tmux/tmux.conf
@@ -106,6 +108,7 @@ package (quattro doesn't ship it by default), setting the font/screensaver/idle 
 | SUPER+Q | close any open bar panel | `.local/bin/omarchy-hide-all-panels` |
 | App-drawer second-window fix | Files/Power Stats/Disks | `scripts/03-desktop-overrides.sh` |
 | Limine boot menu | synced to active theme's colors | `omarchy/hooks/theme-set.d/limine-theme-sync.sh` |
+| Nautilus + file picker colors | synced to active theme (no Adwaita grey/blue) | `omarchy/hooks/theme-set.d/gtk-theme-colors.sh` |
 
 ## What NOT to commit to this repo
 
