@@ -173,5 +173,19 @@ ICON_SET="$(omarchy icons current)"
   || err "App icon set is '$ICON_SET', expected Original — run scripts/02-theme.sh"
 ok "App icon set — Original (not recolored by the theme)"
 
+# 24. Vivaldi must be the default browser (web apps follow it)
+DEFAULT_BROWSER="$(omarchy-cmd-default-browser)"
+[[ "$DEFAULT_BROWSER" == "vivaldi-stable.desktop" ]] \
+  || err "Default browser is '$DEFAULT_BROWSER', expected vivaldi-stable.desktop — run scripts/10-packages.sh"
+ok "Default browser — Vivaldi (web apps open in it too)"
+
+# 25. Omarchy's "Browser" entry must be hidden from the app drawer but kept
+BROWSER_ENTRY="$HOME/.local/share/applications/omarchy-browser.desktop"
+[[ -f "$BROWSER_ENTRY" ]] \
+  || err "$BROWSER_ENTRY missing — clicked links lose their route to the default browser"
+grep -q '^NoDisplay=true$' "$BROWSER_ENTRY" \
+  || err "$BROWSER_ENTRY not hidden — run scripts/03-desktop-overrides.sh"
+ok "Browser entry hidden from app drawer (link routing kept)"
+
 echo ""
 ok "All checks passed. System is personalised and fully functional."
