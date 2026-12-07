@@ -1,5 +1,6 @@
 #!/bin/bash
-# Check the system is a working Omarchy quattro install before we touch anything.
+# Check the system is a working Omarchy quattro install before we touch anything,
+# then install the few packages later scripts depend on (step 7).
 set -euo pipefail
 REPO_DIR="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
@@ -40,3 +41,20 @@ if ! command -v udiskie >/dev/null 2>&1; then
 else
   ok "udiskie is installed"
 fi
+
+# 7. File manager: Nautilus, not Folio. Omarchy now ships Folio as its Files
+#    app and no longer installs Nautilus or yaru-icon-theme, but
+#    03-desktop-overrides.sh (Nautilus .desktop override) and 08-misc.sh
+#    (Nautilus gsettings, Yaru-dark-grey-folders) both need them in place,
+#    and 10-packages.sh only runs at the very end. Folio and Nautilus both
+#    ship org.freedesktop.FileManager1.service, so Folio has to go first or
+#    pacman refuses the whole transaction on the file conflict.
+if pacman -Q folio &>/dev/null; then
+  sudo pacman -Rn --noconfirm folio
+  ok "folio removed (conflicts with nautilus over the FileManager1 D-Bus service)"
+fi
+sudo pacman -S --needed --noconfirm nautilus sushi nautilus-python yaru-icon-theme
+ok "nautilus, sushi, nautilus-python, yaru-icon-theme installed"
+
+xdg-mime default org.gnome.Nautilus.desktop inode/directory
+ok "Nautilus set as default for opening folders"

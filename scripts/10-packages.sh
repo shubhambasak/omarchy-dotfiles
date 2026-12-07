@@ -72,6 +72,9 @@ PACMAN_PKGS=(
   gnome-disk-utility
   gnome-power-manager
   yaru-icon-theme               # Ubuntu/GNOME icon theme
+  nautilus                      # Files (replaces Omarchy's Folio; swapped in 01-prerequisites.sh)
+  sushi                         # Nautilus spacebar quick-preview
+  nautilus-python               # Nautilus Python extensions
   kvantum-qt5                   # Qt theming engine
   ttf-jetbrains-mono-nerd-basic # Nerd Font fallback for LazyVim/waybar icon glyphs
 
@@ -93,6 +96,15 @@ PACMAN_PKGS=(
   ripgrep                       # grep replacement
   jq                            # JSON processor
 )
+
+# Folio conflicts with nautilus (both ship org.freedesktop.FileManager1.service)
+# and pacman would refuse this entire transaction over it. Normally
+# 01-prerequisites.sh already swapped it out, but this script is also run
+# standalone before install.sh on a fresh machine.
+if pacman -Q folio &>/dev/null; then
+  sudo pacman -Rn --noconfirm folio
+  ok "folio removed (replaced by nautilus)"
+fi
 
 echo "  Installing pacman packages…"
 if sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"; then
