@@ -274,8 +274,8 @@ Then:
 - `custom/cpu_temp_avg` — reads coretemp hwmon, shows average of cores 2-5
 - `battery.format-full` — `"󰂅 {capacity}%"` (shows % even at 100%, not just while charging)
 - `clock.format` — 12-hour (`{:%A %I:%M %p}`)
-- Font — 20px Adwaita Mono in `style.css`, all module margins scaled to match (see the file's
-  own comments if adjusting further — everything is proportional to the 20px base)
+- Font — 18px Adwaita Mono in `style.css`, all module margins scaled to match (see the file's
+  own comments if adjusting further)
 
 ### `06-nvim.sh`
 Copies nvim config: `lua/config/`, `lua/custom/`, `lua/plugins/`, `after/plugin/`,
