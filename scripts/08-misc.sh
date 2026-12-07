@@ -145,3 +145,12 @@ ok "Cursor theme (Bibata-Modern-Ice, size 32)"
 # from before this script ran.
 systemctl --user restart xdg-desktop-portal.service xdg-desktop-portal-gtk.service xdg-desktop-portal-hyprland.service 2>/dev/null || true
 ok "desktop portals restarted (GTK apps will reflect new settings immediately)"
+
+# Post-update hook: runs 09-verify.sh after every `omarchy update` and raises
+# a sticky notification naming the first check that broke. Updates have
+# silently undone parts of this setup before (Folio, Yaru, the file picker).
+mkdir -p "$HOME/.config/omarchy/hooks/post-update.d"
+cp "$REPO_DIR/.config/omarchy/hooks/post-update.d/verify-personalisation.sh" \
+  "$HOME/.config/omarchy/hooks/post-update.d/verify-personalisation.sh"
+chmod 755 "$HOME/.config/omarchy/hooks/post-update.d/verify-personalisation.sh"
+ok "post-update verify hook installed (notifies if an update undoes anything)"
