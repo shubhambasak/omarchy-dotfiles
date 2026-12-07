@@ -167,11 +167,15 @@ FOLDER_APP="$(xdg-mime query default inode/directory)"
   || err "folders open in '$FOLDER_APP', expected org.gnome.Nautilus.desktop"
 ok "Nautilus is the file manager (Folio absent, default for folders)"
 
-# 23. App icons must be the apps' own, not recolored by the theme
-ICON_SET="$(omarchy icons current)"
-[[ "$ICON_SET" == "Original" ]] \
-  || err "App icon set is '$ICON_SET', expected Original — run scripts/02-theme.sh"
-ok "App icon set — Original (not recolored by the theme)"
+# 23. App icons: own icons everywhere, Omarchy's four in theme colors
+ICON_SET="$(omarchy-icons-current --id)"
+[[ "$ICON_SET" == "themed-omarchy-apps" ]] \
+  || err "App icon set is '$ICON_SET', expected themed-omarchy-apps — run scripts/02-theme.sh"
+for icon in omacalc omawrite cliamp omarchy-game-vibes; do
+  [[ -e "$HOME/.config/omarchy/icons/themed-omarchy-apps/$icon.svg.tpl" ]] \
+    || err "themed-omarchy-apps is missing $icon (or its Papercraft template is gone) — run scripts/02-theme.sh"
+done
+ok "App icon set — themed-omarchy-apps (own icons; Omarchy's four themed)"
 
 # 24. Vivaldi must be the default browser (web apps follow it)
 DEFAULT_BROWSER="$(omarchy-cmd-default-browser)"
@@ -211,6 +215,15 @@ VERIFY_HOOK="$HOME/.config/omarchy/hooks/post-update.d/verify-personalisation.sh
 [[ -x "$VERIFY_HOOK" ]] \
   || err "$VERIFY_HOOK missing or not executable — run scripts/08-misc.sh"
 ok "Post-update verify hook installed"
+
+# 29. Dock pins the real apps and only appears at the bottom edge
+DOCK_PINS="$(omarchy dock pinned | paste -sd '|')"
+EXPECTED_PINS="org.gnome.Nautilus|vivaldi-stable|foot|omacalc|omawrite|cliamp|Game Vibes"
+[[ "$DOCK_PINS" == "$EXPECTED_PINS" ]] \
+  || err "Dock pins are '$DOCK_PINS', expected '$EXPECTED_PINS' — run scripts/03-desktop-overrides.sh"
+[[ "$(omarchy dock visibility)" == "hidden" ]] \
+  || err "Dock visibility is '$(omarchy dock visibility)', expected hidden — run scripts/03-desktop-overrides.sh"
+ok "Dock — real apps pinned, appears only at the bottom edge"
 
 echo ""
 ok "All checks passed. System is personalised and fully functional."
