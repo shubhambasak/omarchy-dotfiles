@@ -16,8 +16,11 @@
 -- Terminal / Tmux / Browser on RETURN already come from Omarchy's own
 -- defaults (bindings/applications.lua) - do not rebind them here or the key
 -- fires both binds and opens two windows.
-o.bind("SUPER + SHIFT + F", "File manager", "uwsm-app -- nautilus --new-window")
-o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", 'uwsm-app -- nautilus --new-window "$(omarchy-cmd-terminal-cwd)"')
+-- File manager is the opposite case: Omarchy's default for these keys launches
+-- Folio, which this setup replaces with Nautilus (01-prerequisites.sh), so they
+-- must be rebound (unbind + bind) or each press also fires a dead Folio launch.
+o.rebind("SUPER + SHIFT + F", "File manager", "uwsm-app -- nautilus --new-window")
+o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", 'uwsm-app -- nautilus --new-window "$(omarchy-cmd-terminal-cwd)"')
 o.bind("SUPER + SHIFT + B", "Browser", "omarchy-launch-browser")
 o.bind("SUPER + SHIFT + ALT + B", "Browser (private)", "omarchy-launch-browser --private")
 o.bind("SUPER + SHIFT + M", "Music", "omarchy-launch-or-focus spotify")
