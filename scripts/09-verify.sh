@@ -187,5 +187,12 @@ grep -q '^NoDisplay=true$' "$BROWSER_ENTRY" \
   || err "$BROWSER_ENTRY not hidden — run scripts/03-desktop-overrides.sh"
 ok "Browser entry hidden from app drawer (link routing kept)"
 
+# 26. File picker must be GTK's, not Folio's (Folio is removed, so a Folio
+#     picker means every attach/open-file dialog fails silently)
+PORTAL_CONF="$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+grep -q '^org.freedesktop.impl.portal.FileChooser=gtk$' "$PORTAL_CONF" 2>/dev/null \
+  || err "File picker in $PORTAL_CONF isn't gtk — attach-file dialogs will fail; run scripts/01-prerequisites.sh"
+ok "File picker — GTK (attach-file dialogs work)"
+
 echo ""
 ok "All checks passed. System is personalised and fully functional."
