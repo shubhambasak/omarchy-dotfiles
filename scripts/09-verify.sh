@@ -156,5 +156,16 @@ LIMINE_HOOK="$HOME/.config/omarchy/hooks/theme-set.d/limine-theme-sync.sh"
   || err "$LIMINE_HOOK missing or not executable — run scripts/02-theme.sh"
 ok "Limine theme-sync hook installed"
 
+# 22. Nautilus must be the file manager, not Folio (01-prerequisites.sh swaps
+#     them; a future Omarchy update could bring Folio back)
+pacman -Q nautilus &>/dev/null \
+  || err "nautilus not installed — run scripts/01-prerequisites.sh"
+! pacman -Q folio &>/dev/null \
+  || err "folio is installed again — run scripts/01-prerequisites.sh to swap it back to nautilus"
+FOLDER_APP="$(xdg-mime query default inode/directory)"
+[[ "$FOLDER_APP" == "org.gnome.Nautilus.desktop" ]] \
+  || err "folders open in '$FOLDER_APP', expected org.gnome.Nautilus.desktop"
+ok "Nautilus is the file manager (Folio absent, default for folders)"
+
 echo ""
 ok "All checks passed. System is personalised and fully functional."
