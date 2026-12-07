@@ -55,3 +55,16 @@ fi
 
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 ok "desktop database updated"
+
+# Dock: the real apps, not Omarchy's wrappers. Its defaults pin
+# omarchy-browser and omarchy-terminal, which launch the default browser and
+# terminal but carry generic globe/prompt icons, plus folio (removed by
+# 01-prerequisites.sh) and omarchy-agent (no desktop entry). Pinning the apps
+# themselves shows their own icons. Same order as Omarchy's defaults.
+# A pinned app that isn't installed yet just stays out of the dock until it is.
+omarchy dock pinned org.gnome.Nautilus vivaldi-stable foot omacalc omawrite cliamp "Game Vibes"
+ok "Dock pins: Nautilus, Vivaldi, foot, Calculator, Omawrite, cliamp, Game Vibes"
+
+# Dock only slides up when the pointer reaches the bottom edge, never stays out.
+omarchy dock visibility hidden
+ok "Dock visibility: hidden until the pointer reaches the bottom edge"
